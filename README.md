@@ -8,7 +8,7 @@ It keeps old **4:3 VHS** pictures in 4:3 and **16:9 HD** pictures in 16:9, so no
 ![Video Disc Maker main window converting a VHS tape](docs/images/screenshot-converting.png)
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇ Download the latest version (Windows 10 / 11)</b></a>
+  <a href="../../releases/latest"><b>⬇ Download the Windows zip (Windows 10 / 11)</b></a>
 </p>
 
 ---
