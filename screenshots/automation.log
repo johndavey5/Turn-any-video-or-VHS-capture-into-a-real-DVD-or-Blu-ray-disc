@@ -1,0 +1,12 @@
+13:31:08 start
+13:31:12 screenshot 01-main-window.png
+13:31:13 screenshot 02-vhs-to-dvd-settings.png
+13:31:15 screenshot 03-hd-to-bluray-settings.png
+13:31:16 screenshot 04-helper-tools.png
+13:31:16 demo run: bluray
+13:31:31 screenshot bluray-05-converting.png
+13:31:52 screenshot bluray-06-finished.png
+13:31:53 start
+13:31:55 demo run: dvd
+13:31:58 screenshot dvd-05-converting.png
+13:32:02 screenshot dvd-06-finished.png
