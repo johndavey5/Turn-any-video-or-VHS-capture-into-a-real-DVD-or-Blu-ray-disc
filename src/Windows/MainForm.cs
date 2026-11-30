@@ -93,22 +93,22 @@ namespace VideoDiscMaker.Windows
             // ---------- 1. files
             var gFiles = Group("1. Videos to put on the disc (drag && drop files here - they play one after another)");
             gFiles.AutoSize = false;
-            var filesLayout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2 };
-            filesLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            filesLayout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            var filesLayout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
+            filesLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            filesLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             lvFiles = new ListView { Dock = DockStyle.Fill, View = View.Details, FullRowSelect = true, HideSelection = false, AllowDrop = true };
             lvFiles.Columns.Add("File", 300);
             lvFiles.Columns.Add("Details", 520);
             lvFiles.DragEnter += (s, e) => e.Effect = DragDropEffects.Copy;
             lvFiles.DragDrop += (s, e) => AddFiles((string[])e.Data.GetData(DataFormats.FileDrop));
-            var fileBtns = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, Dock = DockStyle.Fill };
+            var fileBtns = new FlowLayoutPanel { FlowDirection = FlowDirection.LeftToRight, AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0) };
             fileBtns.Controls.Add(Btn("Add videos...", (s, e) => BrowseFiles()));
             fileBtns.Controls.Add(Btn("Remove", (s, e) => { foreach (ListViewItem i in lvFiles.SelectedItems) lvFiles.Items.Remove(i); }));
             fileBtns.Controls.Add(Btn("Move up", (s, e) => MoveSel(-1)));
             fileBtns.Controls.Add(Btn("Move down", (s, e) => MoveSel(+1)));
             fileBtns.Controls.Add(Btn("Clear", (s, e) => lvFiles.Items.Clear()));
             filesLayout.Controls.Add(lvFiles, 0, 0);
-            filesLayout.Controls.Add(fileBtns, 1, 0);
+            filesLayout.Controls.Add(fileBtns, 0, 1);
             gFiles.Controls.Add(filesLayout);
             root.Controls.Add(gFiles, 0, 0);
             root.SetColumnSpan(gFiles, 2);

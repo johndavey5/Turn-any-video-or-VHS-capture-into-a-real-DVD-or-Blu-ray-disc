@@ -6,6 +6,8 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -96,15 +98,21 @@ jobs:
           name: VideoDiscMaker-win
           path: pkg
 
-      - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Attach zip to the GitHub release
+        if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag = "${{ github.ref_name }}"
-          Rename-Item VideoDiscMaker-win.zip "VideoDiscMaker-$tag-win.zip"
-          gh release create $tag "VideoDiscMaker-$tag-win.zip" --title "Video Disc Maker $tag" --notes "Download **VideoDiscMaker-$tag-win.zip**, unzip it and run VideoDiscMaker.exe (Windows 10/11). See the README for the full guide."
+          $tag = "${{ github.event.release.tag_name || github.ref_name }}"
+          $zip = "VideoDiscMaker-$tag-win.zip"
+          Rename-Item VideoDiscMaker-win.zip $zip
+          gh release view $tag --repo ${{ github.repository }} *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag $zip --repo ${{ github.repository }} --title "Video Disc Maker $tag" --notes "Download $zip, unzip it and run VideoDiscMaker.exe (Windows 10/11)."
+          } else {
+            gh release upload $tag $zip --repo ${{ github.repository }} --clobber
+          }
 
       # Screenshots are also pushed to the "ci-screenshots" branch so they can be copied into docs/images.
       - name: Publish screenshots branch
