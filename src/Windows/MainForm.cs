@@ -53,8 +53,8 @@ namespace VideoDiscMaker.Windows
             Font = new Font("Segoe UI", 9F);
             AutoScaleMode = AutoScaleMode.Dpi;
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(1000, 800);
-            MinimumSize = new Size(900, 700);
+            ClientSize = new Size(1000, 900);
+            MinimumSize = new Size(900, 780);
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             AllowDrop = true;
             DragEnter += (s, e) => e.Effect = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;
@@ -84,10 +84,10 @@ namespace VideoDiscMaker.Windows
             var root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 4, Padding = new Padding(8) };
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 30));   // files
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 50));   // files
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));      // settings
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));      // buttons + progress
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 70));   // log
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 50));   // log
             Controls.Add(root);
 
             // ---------- 1. files
@@ -153,7 +153,7 @@ namespace VideoDiscMaker.Windows
             opts.Controls.AddRange(new Control[] { chkDenoise, chkSharpen, chkInterlacedOut });
             t.Controls.Add(L("Enhance:")); t.Controls.Add(opts);
 
-            lblSummary = new Label { AutoSize = true, ForeColor = Color.DarkGreen, Font = new Font(Font, FontStyle.Bold), Margin = new Padding(3, 8, 3, 3) };
+            lblSummary = new Label { AutoSize = true, MaximumSize = new Size(330, 0), ForeColor = Color.DarkGreen, Font = new Font(Font, FontStyle.Bold), Margin = new Padding(3, 8, 3, 3) };
             t.Controls.Add(L("Result:")); t.Controls.Add(lblSummary);
             gFmt.Controls.Add(t);
             root.Controls.Add(gFmt, 0, 1);

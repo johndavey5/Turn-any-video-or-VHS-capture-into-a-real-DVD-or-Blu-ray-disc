@@ -23,7 +23,7 @@ namespace VideoDiscMaker.Windows
             Font = new Font("Segoe UI", 9F);
             AutoScaleMode = AutoScaleMode.Dpi;
             StartPosition = FormStartPosition.CenterParent;
-            ClientSize = new Size(820, 380);
+            ClientSize = new Size(820, 330);
             MinimizeBox = MaximizeBox = false;
             FormBorderStyle = FormBorderStyle.FixedDialog;
 

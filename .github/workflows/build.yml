@@ -58,10 +58,10 @@ jobs:
           $exe = "src\bin\Release\net48\VideoDiscMaker.exe"
           $p = Start-Process -FilePath $exe -Wait -PassThru -ArgumentList @(
             '--screenshots', "$pwd\screenshots", '--vhs', "$pwd\docs\samples\sample_vhs_pal.mpg",
-            '--hd', "$pwd\docs\samples\sample_hd_1080.mp4", '--work', "$env:RUNNER_TEMP\out-bluray",
+            '--hd', "$pwd\docs\samples\sample_hd_1080.mp4", '--work', 'C:\Videos\DiscMaker',
             '--run', 'bluray', '--prefix', 'bluray-')
           Get-Content screenshots\automation.log
-          Get-ChildItem -Recurse "$env:RUNNER_TEMP\out-bluray" | Select-Object FullName, Length | Format-Table -AutoSize
+          Get-ChildItem -Recurse 'C:\Videos\DiscMaker' | Select-Object FullName, Length | Format-Table -AutoSize
           if ($p.ExitCode -ne 0) { throw "automation exit code $($p.ExitCode)" }
 
       - name: Real DVD conversion
@@ -72,10 +72,10 @@ jobs:
           $exe = "src\bin\Release\net48\VideoDiscMaker.exe"
           $p = Start-Process -FilePath $exe -Wait -PassThru -ArgumentList @(
             '--screenshots', "$pwd\screenshots", '--vhs', "$pwd\docs\samples\sample_vhs_pal.mpg",
-            '--hd', "$pwd\docs\samples\sample_hd_1080.mp4", '--work', "$env:RUNNER_TEMP\out-dvd",
+            '--hd', "$pwd\docs\samples\sample_hd_1080.mp4", '--work', 'C:\Videos\DiscMaker',
             '--run', 'dvd', '--prefix', 'dvd-', '--skip-ui')
           Get-Content screenshots\automation.log
-          Get-ChildItem -Recurse "$env:RUNNER_TEMP\out-dvd" | Select-Object FullName, Length | Format-Table -AutoSize
+          Get-ChildItem -Recurse 'C:\Videos\DiscMaker' | Select-Object FullName, Length | Format-Table -AutoSize
           if ($p.ExitCode -ne 0) { throw "automation exit code $($p.ExitCode)" }
 
       - uses: actions/upload-artifact@v4
