@@ -87,7 +87,7 @@ namespace VideoDiscMaker.Core
             if (s.Sharpen) chain.Add("unsharp=5:5:0.6:5:5:0.0");
 
             // 8. Re-interlace (two progressive field-rate frames → one top-field-first frame).
-            if (reinterlace) chain.Add("interlace=scan=tff:lowpass=complex");
+            if (reinterlace) chain.Add("interlace=scan=tff:lowpass=complex,setfield=tff");
 
             chain.Add("setdar=" + f.Dar);
             chain.Add("format=yuv420p");
@@ -216,8 +216,8 @@ namespace VideoDiscMaker.Core
             {
                 a.Append(s.Standard == TvStandard.NTSC ? "-target ntsc-dvd " : "-target pal-dvd ");
                 a.Append($"-b:v {plan.VideoKbps}k -maxrate 9000k -bufsize 1835k -g {f.Gop} -bf 2 ");
-                a.Append("-dc 10 -mbd rd -trellis 1 -cmp 2 -subcmp 2 ");
-                if (f.Interlaced && SourceInterlaced(src)) a.Append("-flags +ilme+ildct -top 1 -alternate_scan 1 ");
+                a.Append("-mbd rd -trellis 1 -cmp 2 -subcmp 2 ");
+                if (f.Interlaced && SourceInterlaced(src)) a.Append("-flags +ilme+ildct -alternate_scan 1 ");   // field order comes from setfield=tff
             }
             else
             {
